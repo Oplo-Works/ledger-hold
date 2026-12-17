@@ -31,3 +31,19 @@ bash scripts/record-demo.sh
 The script records real command output (it never fabricates rule results). It
 temporarily hides `answers.json` for the pre-answer inspect segment and restores
 it afterwards; the original CSV is never modified.
+
+## Silent video
+
+`scripts/build-video.sh` converts every `.cast` to a 1920x1080 / 25fps mp4
+segment with `agg` + `ffmpeg`, trims each to its voice duration, and
+concatenates them in order to `demo-silent.mp4` (142s total). It also verifies
+the recorded counters (31/8/1 -> 32/7/1), flagged amounts ($5,402 -> $5,072),
+and that the commit gate wrote 32 rows, writing `video-verification.txt`.
+
+Requirements: `agg` (asciinema/agg release binary), `ffmpeg`/`ffprobe`, `node`.
+
+```bash
+bash scripts/build-video.sh
+```
+
+Intermediate segments go to `recordings/mp4-segments/` (gitignored).

@@ -1,0 +1,9 @@
+Ledger Hold — video verification
+
+output:     demo-silent.mp4
+resolution: 1920x1080 @ 25fps
+duration:   142.000000s (target 142s)
+size:       1.38 MB (1452056 bytes)
+counters:   31/8/1 ($5,402) -> 32/7/1 ($5,072)
+commit:     32 CONFIRMED rows, second commit refused
+status:     PASS

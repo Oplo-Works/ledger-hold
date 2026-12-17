@@ -105,7 +105,7 @@ make_cast 05 human-commit 16 "$TMP/s5.txt"
 
 echo ""
 echo "== commit verification =="
-node "$ROOT/scripts/verify-commit.mjs" 33 || true
+node "$ROOT/scripts/verify-commit.mjs" 32 || true
 echo ""
 
 # 6) openshell probe blocked — 12s
