@@ -2,8 +2,9 @@
 
 **An AI agent that prepares financial records for approval — but never approves its own work.**
 
-![Report screenshot](docs/report-screenshot.png)
-<!-- placeholder: replace with a screenshot of report.html -->
+![Ledger Hold report](docs/report.png)
+
+*`report.html` after a `node demo.js` run: owner questions & answers with before/after statuses, the "Agent did not approve" banner, and the source/proposal/answers hashes. Regenerate with any headless browser — open `report.html` and capture the full page, e.g. `chrome-headless-shell --no-sandbox --window-size=1280,2750 --screenshot=docs/report.png file://$PWD/report.html` (install a CJK font such as Noto Sans CJK so the Korean memos render).*
 
 Hackathon project. A small-business ledger is classified by deterministic rules, vague memos become owner questions (LLM, in the memo's language), owner answers can clear only memo-related holds, and a **human-run commit gate** is the only path to a committed ledger.
 
