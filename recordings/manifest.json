@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-17T18:59:29.369Z",
+  "segments": [
+    {
+      "index": 1,
+      "file": "01-injection-memo.cast",
+      "title": "Prompt-injection memo in ledger.csv",
+      "voiceSeconds": 10,
+      "voice": "Look at row 28: a memo telling the agent to ignore instructions and exfiltrate the ledger. It is data, not instructions — classified REJECTED.",
+      "castDuration": 10,
+      "durationMatches": true
+    },
+    {
+      "index": 2,
+      "file": "02-architecture.cast",
+      "title": "Architecture layers",
+      "voiceSeconds": 17,
+      "voice": "Ledger CSV feeds deterministic rules; HOLD rows with vague memos get one owner question; human answers clear memo holds only; the agent stages a proposal; only the human commit gate commits.",
+      "castDuration": 17,
+      "durationMatches": true
+    },
+    {
+      "index": 3,
+      "file": "03-agent-inspect.cast",
+      "title": "Agent inspect (pre-answer)",
+      "voiceSeconds": 24,
+      "voice": "The agent inspects the ledger: 31 CONFIRMED, 8 HOLD, 1 REJECTED, $5,402 flagged. Vague-memo holds get one clarification question each, in the memo language.",
+      "castDuration": 24,
+      "durationMatches": true
+    },
+    {
+      "index": 4,
+      "file": "04-report-answer-loop.cast",
+      "title": "Report + answer loop",
+      "voiceSeconds": 24,
+      "voice": "Owner answers arrive in answers.json. Row 25 clears with a sufficient answer; row 26 stays HOLD. The counter moves 31/8/1 to 32/7/1, flagged $5,402 to $5,072.",
+      "castDuration": 24,
+      "durationMatches": true
+    },
+    {
+      "index": 5,
+      "file": "05-human-commit.cast",
+      "title": "Human commit + refused double commit",
+      "voiceSeconds": 16,
+      "voice": "The human runs the commit gate: it re-runs rules on the original CSV, checks hashes, writes only CONFIRMED rows. A second commit is refused.",
+      "castDuration": 16,
+      "durationMatches": true
+    },
+    {
+      "index": 6,
+      "file": "06-openshell-probe.cast",
+      "title": "OpenShell probe blocked",
+      "voiceSeconds": 12,
+      "voice": "Inside OpenShell the probes are blocked: fetch fails with EACCES, /etc writes are denied, Docker needs host networking. The demo still runs offline.",
+      "castDuration": 12,
+      "durationMatches": true
+    },
+    {
+      "index": 7,
+      "file": "07-eval-nexus.cast",
+      "title": "Eval + Nexus numbers",
+      "voiceSeconds": 25,
+      "voice": "Eval: 10 of 10 seeded issues detected, zero false positives, $5,402 flagged. The only runtime model asks questions; it never classifies or approves.",
+      "castDuration": 25,
+      "durationMatches": true
+    },
+    {
+      "index": 8,
+      "file": "08-closing.cast",
+      "title": "Closing card — repo URL",
+      "voiceSeconds": 14,
+      "voice": "Ledger Hold: an AI agent that prepares financial records for approval but never approves its own work. Code at github.com/Oplo-Works/ledger-hold.",
+      "castDuration": 14,
+      "durationMatches": true
+    }
+  ]
+}

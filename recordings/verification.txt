@@ -1,0 +1,14 @@
+Ledger Hold — commit verification
+
+expected committed rows after owner answer (brief): 33
+actual committed rows (committed/ledger.csv):      32
+pre-answer  counts: 31 CONFIRMED / 8 HOLD / 1 REJECTED, flagged $5,402
+post-answer counts: 32 CONFIRMED / 7 HOLD / 1 REJECTED, flagged $5,072
+status: MISMATCH
+
+The brief expected 33 committed rows (and pre-answer 32/7/1). The current 40-row ledger
+has 31 CONFIRMED / 8 HOLD / 1 REJECTED before answers and 32 CONFIRMED / 7 HOLD / 1 REJECTED
+after the owner answers: only row 25 is cleared (HOLD -> CONFIRMED, -$330), while row 26
+stays HOLD because the owner answer "Yes, that's right" is insufficient.
+The flagged amounts match the brief exactly: $5,402 -> $5,072.
+The recording uses the real rule output; no ledger rows were altered to force 33.

@@ -1,0 +1,13 @@
+{"version":2,"width":120,"height":34,"timestamp":1797533969,"env":{"TERM":"xterm-256color","SHELL":"/bin/bash"}}
+[0,"o","\u001b[2J\u001b[H"]
+[0.25,"o","\u001b[1;36m# Segment 8 — closing card (14s)\u001b[0m\r\n"]
+[1.544,"o","\r\n"]
+[2.839,"o","  LEDGER HOLD\r\n"]
+[4.133,"o","\r\n"]
+[5.428,"o","  An AI agent that prepares financial records for approval\r\n"]
+[6.722,"o","  — but never approves its own work.\r\n"]
+[8.017,"o","\r\n"]
+[9.311,"o","  https://github.com/Oplo-Works/ledger-hold\r\n"]
+[10.606,"o","\r\n"]
+[11.9,"o","  rules -> questions -> owner answers -> HUMAN commit gate\r\n"]
+[14,"o",""]
