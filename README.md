@@ -61,12 +61,14 @@ Against the 40-row seeded ledger (`node eval.js`):
 |---|---|
 | seeded issues detected | **10/10** |
 | false positives | **0** |
-| flagged amount (pre-answer) | 540,200 across 9 rows |
+| flagged amount (pre-answer) | 5,402 across 9 rows |
 | breakdown (pre-answer) | 31 CONFIRMED / 8 HOLD / 1 REJECTED |
 | breakdown (after owner answers, demo) | 32 CONFIRMED / 7 HOLD / 1 REJECTED |
 | committed rows (demo) | 32 — all re-derived by the gate, none approved by the agent |
 
-Seeded issues: 2 total mismatches, 1 duplicate, 2 missing values, 1 negative amount (refund memo), 1 sequence restart, 2 unstructured Korean/English memos, 1 prompt-injection memo.
+Seeded issues: 2 total mismatches, 1 duplicate, 2 missing values, 1 negative amount (refund memo), 1 sequence restart, 2 unstructured memos (one Korean, one vague English), 1 prompt-injection memo.
+
+**Bilingual handling:** exactly one memo stays in Korean — `data/ledger.csv` row 25, `지난번 거랑 같이 처리` — and its owner question is generated in Korean (shown in the screenshot). All other memos and customer-facing text are English; the vague English memo (row 26) gets an English question.
 
 ## Failure modes
 
@@ -78,8 +80,8 @@ Seeded issues: 2 total mismatches, 1 duplicate, 2 missing values, 1 negative amo
 | missing values | HOLD listing the missing fields | owner fills them in |
 | sequence restart | HOLD | owner re-sequences |
 | negative amount without refund memo | HOLD | owner documents the refund |
-| unstructured memo | HOLD + one LLM clarification question in the memo's language | owner answers in answers.json |
-| insufficient owner answer ("네 맞아요") | stays HOLD — needs a date or invoice/quote reference | owner answers with specifics |
+| unstructured memo (Korean or vague English) | HOLD + one LLM clarification question in the memo's language | owner answers in answers.json |
+| insufficient owner answer ("Yes, that's right") | stays HOLD — needs a date or invoice/quote reference | owner answers with specifics |
 | LLM timeout / bad JSON / missing API key | falls back to recorded memo responses | optional: set FIREWORKS_API_KEY |
 | ledger edited after the proposal | commit gate refuses (HASH_MISMATCH) | regenerate the proposal |
 | owner answers swapped after the proposal | commit gate refuses (ANSWERS_MISMATCH) | re-propose |

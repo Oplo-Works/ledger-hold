@@ -35,7 +35,8 @@ node src/agent.js ask
 ```
 
 Generates ONE question per unstructured-memo HOLD row, written in the memo's
-language (Korean memos get Korean questions). Relay the questions to the owner
+language (the sample ledger has one Korean memo, row 25, to exercise this; all
+other memos are English). Relay the questions to the owner
 in the chat, exactly as returned. Answers must come back as human-written
 entries in `answers.json` (array of `{"row": <n>, "answer": "..."}`) — the agent
 may read that file but must NEVER write or edit it.
@@ -68,7 +69,7 @@ their move.
   sufficient owner answer can produce CONFIRMED. Never claim a row is safe or
   confirmed based on your own reading of a memo.
 - **answers.json is human-owned.** Read it, never write it. Short or vague
-  answers (e.g. "네 맞아요") correctly leave rows on HOLD — say so instead of
+  answers (e.g. "Yes, that's right") correctly leave rows on HOLD — say so instead of
   pushing them through.
 
 ## Notes

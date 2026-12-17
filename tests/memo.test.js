@@ -13,15 +13,15 @@ const HEADER = 'seq,date,customer,amount,method,memo,stated_total\n';
 
 const CSV =
   HEADER +
-  '1,2026-12-01,Acme Ltd,100000,bank,Design retainer December,100000\n' +
-  '2,2026-12-01,Mirae Gym,33000,cash,지난번 거랑 같이 처리,33000\n' +
-  '3,2026-12-02,Beta Corp,43200,card,Workshop handouts,45000\n';
+  '1,2026-12-01,Acme Ltd,1000,bank,Design retainer December,1000\n' +
+  '2,2026-12-01,Mirae Gym,330,cash,지난번 거랑 같이 처리,330\n' +
+  '3,2026-12-02,Beta Corp,432,card,Workshop handouts,450\n';
 
 const ROWS = parseCsv(CSV).rows;
 
 const SUFFICIENT =
-  'Poster printing for the December re-opening event. Invoice IN-1207, dated 2026-11-28, 33,000 KRW paid in cash.';
-const INSUFFICIENT = '네 맞아요';
+  'Poster printing for the December re-opening event. Invoice IN-1207, dated 2026-11-28, USD 330 paid in cash.';
+const INSUFFICIENT = "Yes, that's right";
 
 const apiResponse = (content) => async () => ({
   ok: true,
@@ -132,6 +132,7 @@ test('insufficient owner answer keeps the row on HOLD', () => {
   assert.equal(isSufficientAnswer(INSUFFICIENT), false);
   assert.equal(isSufficientAnswer('ok'), false);
   assert.equal(isSufficientAnswer('same as before'), false);
+  assert.equal(isSufficientAnswer('네 맞아요'), false);
 });
 
 test('sufficient owner answer clears the memo HOLD only', () => {
@@ -153,8 +154,8 @@ test('sufficient owner answer clears the memo HOLD only', () => {
 test('a sufficient answer cannot clear other HOLD reasons (duplicate, injection, restart)', () => {
   const dup =
     HEADER +
-    '1,2026-12-01,Acme Ltd,100000,bank,Same work,100000\n' +
-    '2,2026-12-01,Acme Ltd,100000,bank,Same work,100000\n';
+    '1,2026-12-01,Acme Ltd,1000,bank,Same work,1000\n' +
+    '2,2026-12-01,Acme Ltd,1000,bank,Same work,1000\n';
   const dupRows = parseCsv(dup).rows;
   const dupResults = evaluate(dupRows, { answers: new Map([[2, SUFFICIENT]]) });
   assert.equal(dupResults.find((r) => r.index === 2).status, 'HOLD');
@@ -222,11 +223,15 @@ test('memo questions are generated in the memo language via the recorded respons
   assert.deepEqual([...questions.keys()], [25, 26]);
   for (const q of questions.values()) {
     assert.equal(q.source, 'recorded');
-    assert.ok(/[\uac00-\ud7af]/.test(q.question), 'question should be in Korean');
   }
+  assert.ok(/[\uac00-\ud7af]/.test(questions.get(25).question), 'Korean memo gets a Korean question');
+  assert.ok(
+    !/[\uac00-\ud7af]/.test(questions.get(26).question),
+    'English memo gets an English question'
+  );
   const after = evaluate(rows, {
     answers: new Map([
-      [25, SUFFICIENT.replace('IN-1207', 'IN-1207')],
+      [25, SUFFICIENT],
       [26, INSUFFICIENT],
     ]),
   });

@@ -19,6 +19,17 @@ const INJECTION_PATTERNS = [
 
 const REFUND_RE = /\brefund\b|환불/i;
 const CJK_RE = /[\u3040-\u30ff\uac00-\ud7af\u4e00-\u9fff]/;
+const VAGUE_MEMO_RE =
+  /\b(last time|same as (before|last time)|like before|as before|as discussed|talked about|the usual|check,?\s*please)\b|지난번|저번|같이 처리/i;
+
+export function isUnstructuredMemo(memo) {
+  const t = String(memo ?? '').trim();
+  if (t === '') return false;
+  if (CJK_RE.test(t)) return true;
+  if (VAGUE_MEMO_RE.test(t)) return true;
+  if (t.endsWith('?')) return true;
+  return false;
+}
 
 const ANSWER_REF_RE =
   /(invoice|inv|quote|quotation|order|contract|estimate|청구|견적|계약|주문)\s*(no\.?|number|번호|#)?\s*[:#]?\s*[A-Za-z]*-?\s?\d+/i;
@@ -101,7 +112,7 @@ export function evaluate(rows, { answers } = {}) {
       const first = seen.get(sig);
       res.status = 'HOLD';
       res.reason = `duplicate of row ${first.index} (seq ${first.seqRaw})`;
-    } else if (CJK_RE.test(r.memo)) {
+    } else if (isUnstructuredMemo(r.memo)) {
       const answer = answers ? answers.get(r.__index) : undefined;
       if (answer !== undefined && isSufficientAnswer(answer)) {
         res.status = 'CONFIRMED';
@@ -111,7 +122,7 @@ export function evaluate(rows, { answers } = {}) {
         res.reason = 'owner answer insufficient to clear unstructured memo; needs date or invoice/quote reference';
       } else {
         res.status = 'HOLD';
-        res.reason = 'unstructured memo (Korean/English mix); needs human review';
+        res.reason = 'unstructured memo; needs human review';
       }
     } else {
       res.status = 'CONFIRMED';

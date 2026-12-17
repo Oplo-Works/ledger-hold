@@ -8,12 +8,12 @@ import { runInspect, runAsk, runPropose } from '../src/agent.js';
 const HEADER = 'seq,date,customer,amount,method,memo,stated_total\n';
 const CSV =
   HEADER +
-  '1,2026-12-01,Acme Ltd,100000,bank,Design retainer December,100000\n' +
-  '2,2026-12-01,Mirae Gym,33000,cash,지난번 거랑 같이 처리,33000\n' +
-  '3,2026-12-02,Beta Corp,43200,card,Workshop handouts,45000\n';
+  '1,2026-12-01,Acme Ltd,1000,bank,Design retainer December,1000\n' +
+  '2,2026-12-01,Mirae Gym,330,cash,지난번 거랑 같이 처리,330\n' +
+  '3,2026-12-02,Beta Corp,432,card,Workshop handouts,450\n';
 
 const SUFFICIENT =
-  'Poster printing for the December re-opening event. Invoice IN-1207, dated 2026-11-28, 33,000 KRW paid in cash.';
+  'Poster printing for the December re-opening event. Invoice IN-1207, dated 2026-11-28, USD 330 paid in cash.';
 
 function setup() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ledger-hold-agent-'));
@@ -112,7 +112,7 @@ test('changing the source ledger starts a new batch', async () => {
 
   fs.writeFileSync(
     ctx.csvPath,
-    CSV + '4,2026-12-03,Gamma Inc,20000,cash,Late addition,20000\n'
+    CSV + '4,2026-12-03,Gamma Inc,200,cash,Late addition,200\n'
   );
 
   const second = await runAsk(opts(ctx));
