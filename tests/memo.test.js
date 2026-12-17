@@ -224,7 +224,10 @@ test('memo questions are generated in the memo language via the recorded respons
   for (const q of questions.values()) {
     assert.equal(q.source, 'recorded');
   }
-  assert.ok(/[\uac00-\ud7af]/.test(questions.get(25).question), 'Korean memo gets a Korean question');
+  assert.ok(
+    !/[\uac00-\ud7af]/.test(questions.get(25).question),
+    'English memo gets an English question'
+  );
   assert.ok(
     !/[\uac00-\ud7af]/.test(questions.get(26).question),
     'English memo gets an English question'

@@ -35,8 +35,8 @@ node src/agent.js ask
 ```
 
 Generates ONE question per unstructured-memo HOLD row, written in the memo's
-language (the sample ledger has one Korean memo, row 25, to exercise this; all
-other memos are English). Relay the questions to the owner
+language (the sample ledger memos are English; Korean memos are also supported
+and get Korean questions). Relay the questions to the owner
 in the chat, exactly as returned. Answers must come back as human-written
 entries in `answers.json` (array of `{"row": <n>, "answer": "..."}`) — the agent
 may read that file but must NEVER write or edit it.

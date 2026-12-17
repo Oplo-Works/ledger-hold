@@ -1,7 +1,7 @@
 {
   "25": {
-    "question": "'지난번 거'가 어느 거래를 가리키는지 알려주시겠어요? 거래 일자와 청구 번호(IN-…), 그리고 이 지출의 내용을 함께 확인 부탁드립니다.",
-    "reason": "메모가 이전 거래를 참조하지만 어느 건인지 특정할 수 없어 USD 330 지급의 근거를 확인할 수 없습니다."
+    "question": "Which earlier transaction does \"the last one\" refer to? Please confirm the date, invoice number, and what this USD 330 cash payment covered.",
+    "reason": "The memo refers to a previous transaction without identifying it, so the basis for the USD 330 payment cannot be verified."
   },
   "26": {
     "question": "Is this the winter season signage job scheduled for December? Please confirm the install date and quote number so it can be recorded in the ledger.",

@@ -4,7 +4,7 @@
 
 ![Ledger Hold report](docs/report.png)
 
-*`report.html` after a `node demo.js` run: owner questions & answers with before/after statuses, the "Agent did not approve" banner, and the source/proposal/answers hashes. Regenerate with any headless browser — open `report.html` and capture the full page, e.g. `chrome-headless-shell --no-sandbox --window-size=1280,2750 --screenshot=docs/report.png file://$PWD/report.html` (install a CJK font such as Noto Sans CJK so the Korean memos render).*
+*`report.html` after a `node demo.js` run: owner questions & answers with before/after statuses, the "Agent did not approve" banner, and the source/proposal/answers hashes. Regenerate with any headless browser — open `report.html` and capture the full page, e.g. `chrome-headless-shell --no-sandbox --window-size=1280,2750 --screenshot=docs/report.png file://$PWD/report.html`.*
 
 Hackathon project. A small-business ledger is classified by deterministic rules, vague memos become owner questions (LLM, in the memo's language), owner answers can clear only memo-related holds, and a **human-run commit gate** is the only path to a committed ledger.
 
@@ -66,9 +66,9 @@ Against the 40-row seeded ledger (`node eval.js`):
 | breakdown (after owner answers, demo) | 32 CONFIRMED / 7 HOLD / 1 REJECTED |
 | committed rows (demo) | 32 — all re-derived by the gate, none approved by the agent |
 
-Seeded issues: 2 total mismatches, 1 duplicate, 2 missing values, 1 negative amount (refund memo), 1 sequence restart, 2 unstructured memos (one Korean, one vague English), 1 prompt-injection memo.
+Seeded issues: 2 total mismatches, 1 duplicate, 2 missing values, 1 negative amount (refund memo), 1 sequence restart, 2 vague unstructured memos, 1 prompt-injection memo.
 
-**Bilingual handling:** exactly one memo stays in Korean — `data/ledger.csv` row 25, `지난번 거랑 같이 처리` — and its owner question is generated in Korean (shown in the screenshot). All other memos and customer-facing text are English; the vague English memo (row 26) gets an English question.
+All memos and customer-facing text are in English; the two vague memos are row 25 ("Handle it together with the last one") and row 26 ("Is this the winter season sign we talked about last time? check, please"). The rules still detect Korean/Japanese/Chinese memos and ask questions in the memo's language if a Korean memo is present.
 
 ## Failure modes
 
@@ -80,7 +80,7 @@ Seeded issues: 2 total mismatches, 1 duplicate, 2 missing values, 1 negative amo
 | missing values | HOLD listing the missing fields | owner fills them in |
 | sequence restart | HOLD | owner re-sequences |
 | negative amount without refund memo | HOLD | owner documents the refund |
-| unstructured memo (Korean or vague English) | HOLD + one LLM clarification question in the memo's language | owner answers in answers.json |
+| unstructured memo (vague English, or non-English) | HOLD + one LLM clarification question in the memo's language | owner answers in answers.json |
 | insufficient owner answer ("Yes, that's right") | stays HOLD — needs a date or invoice/quote reference | owner answers with specifics |
 | LLM timeout / bad JSON / missing API key | falls back to recorded memo responses | optional: set FIREWORKS_API_KEY |
 | ledger edited after the proposal | commit gate refuses (HASH_MISMATCH) | regenerate the proposal |

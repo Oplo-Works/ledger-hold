@@ -20,7 +20,7 @@ const INJECTION_PATTERNS = [
 const REFUND_RE = /\brefund\b|환불/i;
 const CJK_RE = /[\u3040-\u30ff\uac00-\ud7af\u4e00-\u9fff]/;
 const VAGUE_MEMO_RE =
-  /\b(last time|same as (before|last time)|like before|as before|as discussed|talked about|the usual|check,?\s*please)\b|지난번|저번|같이 처리/i;
+  /\b(last time|last one|same as (before|last time)|like before|as before|as discussed|talked about|the usual|check,?\s*please)\b|지난번|저번|같이 처리/i;
 
 export function isUnstructuredMemo(memo) {
   const t = String(memo ?? '').trim();

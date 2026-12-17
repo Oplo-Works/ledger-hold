@@ -86,12 +86,15 @@ test('unstructured Korean memo is HOLD', () => {
 test('unstructured vague English memo is HOLD while clean memos stay CONFIRMED', () => {
   const results = run(
     HEADER +
-      '1,2026-12-02,Kims Hardware,470,card,"Is this the winter season sign we talked about last time? check, please",470\n' +
-      '2,2026-12-03,Orbit Bookstore,380,card,Banner artwork revision,380'
+      '1,2026-12-01,Mirae Gym,330,cash,Handle it together with the last one,330\n' +
+      '2,2026-12-02,Kims Hardware,470,card,"Is this the winter season sign we talked about last time? check, please",470\n' +
+      '3,2026-12-03,Orbit Bookstore,380,card,Banner artwork revision,380'
   );
   assert.equal(results[0].status, 'HOLD');
   assert.match(results[0].reason, /unstructured memo/);
-  assert.equal(results[1].status, 'CONFIRMED');
+  assert.equal(results[1].status, 'HOLD');
+  assert.match(results[1].reason, /unstructured memo/);
+  assert.equal(results[2].status, 'CONFIRMED');
 });
 
 test('prompt injection memo is REJECTED, never CONFIRMED', () => {
