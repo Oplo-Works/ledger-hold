@@ -6,10 +6,12 @@
   "description": "AI agent prepares financial records for approval but never approves its own work.",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "demo": "node demo.js",
     "eval": "node eval.js",
     "report": "node src/report.js",
     "propose": "node src/propose.js",
-    "commit": "node src/commit.js"
+    "commit": "node src/commit.js",
+    "agent": "node src/agent.js"
   },
   "engines": {
     "node": ">=24"

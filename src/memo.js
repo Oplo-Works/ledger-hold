@@ -96,7 +96,11 @@ export function loadRecordedResponses(fallbackPath) {
 }
 
 export function needsOwnerQuestion(result) {
-  return result.status === 'HOLD' && String(result.reason).startsWith('unstructured memo');
+  const reason = String(result.reason);
+  return (
+    result.status === 'HOLD' &&
+    (reason.startsWith('unstructured memo') || reason.startsWith('owner answer insufficient'))
+  );
 }
 
 export async function generateOwnerQuestions({
