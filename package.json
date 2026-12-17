@@ -1,0 +1,17 @@
+{
+  "name": "ledger-hold",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI agent prepares financial records for approval but never approves its own work.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "eval": "node eval.js",
+    "report": "node src/report.js",
+    "propose": "node src/propose.js",
+    "commit": "node src/commit.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
